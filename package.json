@@ -1,0 +1,45 @@
+{
+  "name": "nextforge",
+  "version": "0.1.0",
+  "description": "Production-ready Next.js starter — MDX, i18n, Tailwind CSS, SEO and clean project structure out of the box.",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Iliyan Georgiev",
+    "email": "contact@igeorgiev.net",
+    "url": "https://igeorgiev.net/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iliyan-G/NextForge.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.0",
+    "prettier": "^3.9.6",
+    "tailwindcss": "^4",
+    "typescript": "^6"
+  },
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24.19.0",
+    "npm": ">=12.0.2",
+    "pnpm": ">=11.20.0"
+  }
+}
