@@ -1,0 +1,53 @@
+export const metadata = {
+  title: 'MDX + Static Export',
+};
+
+# MDX + Static Export
+
+> Guide only. `output: 'export'` disables SSR, Server Actions and PPR for
+> the whole project. See [Static Export](/rendering/static-export) for the
+> full steps.
+
+**MDX works fully with Static Export.** `@next/mdx` compiles `.mdx` files
+during `pnpm build`, and Static Export writes every page as an HTML file
+at the same moment. No server is needed afterwards.
+
+## What works
+
+- `page.mdx` files and MDX imported into pages become HTML files in `out/`,
+  exactly like SSG.
+- Dynamic routes such as `/blog/[slug]` that load MDX work, as long as
+  `generateStaticParams` returns every slug.
+- MDX imported into a Client Component works too: the HTML has the
+  fallback, and the browser renders the rest.
+
+## What does not work
+
+- MDX pages that read `headers()` or `cookies()`, or that use Server
+  Actions: there is no request at build time.
+- MDX fetched from a CMS after the build: the content is frozen at build
+  time until the next build.
+
+## Example
+
+```tsx
+// src/app/blog/[slug]/page.tsx
+import { notFound } from 'next/navigation';
+
+const slugs = ['welcome', 'about'];
+
+export function generateStaticParams() {
+  return slugs.map((slug) => ({ slug }));
+}
+
+export default async function Page({ params }: PageProps<'/blog/[slug]'>) {
+  const { slug } = await params;
+  if (!slugs.includes(slug)) notFound();
+
+  const { default: Post } = await import(`@/content/${slug}.mdx`);
+  return <Post />;
+}
+```
+
+After `pnpm build`, the `out/` folder contains `blog/welcome.html` and
+`blog/about.html`.

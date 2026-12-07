@@ -1,6 +1,10 @@
+import createMDX from '@next/mdx';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // MDX: lets .md and .mdx files act as pages (page.mdx), next to .ts and .tsx
+  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+
   // React Compiler: auto-memoizes components, no manual useMemo / useCallback needed
   reactCompiler: true,
 
@@ -32,4 +36,7 @@ const nextConfig: NextConfig = {
   // images: { unoptimized: true },
 };
 
-export default nextConfig;
+// MDX: compiles .mdx files into React components at build time
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

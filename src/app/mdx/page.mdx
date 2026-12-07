@@ -1,0 +1,67 @@
+export const metadata = {
+  title: 'MDX in Next.js',
+};
+
+# MDX in Next.js
+
+> This page is itself an MDX file: `src/app/mdx/page.mdx`. Its headings,
+> lists and code blocks are written in Markdown and styled through
+> `src/mdx-components.tsx`.
+
+**MDX is Markdown with JSX.** You write content as Markdown and can use
+React components and JavaScript expressions inside it, for example
+`{props.mode}` or `<MyComponent />`.
+
+## How it works
+
+1. **At build time**, `@next/mdx` compiles every `.mdx` file into a regular
+   React component. In the browser there is no Markdown left, only HTML
+   and, where needed, JavaScript.
+2. **By default the result is a Server Component.** It renders on the
+   server and sends no JavaScript to the browser, just like a `.tsx` page
+   without `'use client'`.
+3. **Every Markdown element goes through `mdx-components.tsx`.** `## Title`
+   becomes `h2`, and the file decides which component and styles render it.
+4. **There are two ways to use it:**
+   - as a page: a `page.mdx` file inside `src/app`, like this page;
+   - as an import: `import Post from '@/content/post.mdx'` inside a `.tsx`
+     page, which can also pass props to it.
+
+## MDX in the 6 rendering modes
+
+**MDX has no rendering mode of its own.** It is a compiled React
+component. The page that renders it decides when and where that happens.
+That is why every demo below imports the **same** file,
+`src/content/render-demo.mdx`, and only the page around it changes.
+
+- [SSG](/mdx/ssg): a page with no request data. MDX is rendered once,
+  during `pnpm build`.
+- [SSR](/mdx/ssr): the page reads `headers()`. MDX is rendered on every
+  request and receives request data as props.
+- [ISR](/mdx/isr): the page exports `revalidate = 30`. MDX is regenerated
+  in the background at most once every 30 seconds.
+- [CSR](/mdx/csr): MDX is imported into a Client Component with
+  `use(browser())`. Its compiled code runs in the browser.
+- [PPR](/mdx/ppr): guide only. MDX goes into the static shell, and the
+  dynamic parts inside it are wrapped in `<Suspense>`.
+- [Static Export](/mdx/static-export): guide only. MDX is compiled at build
+  time, so it works exactly like SSG.
+
+## Files in this demo
+
+```txt
+next.config.ts              ← createMDX() and pageExtensions
+src/
+├── mdx-components.tsx      ← styles for every Markdown element
+├── content/
+│   └── render-demo.mdx     ← the shared MDX file used by every demo
+└── app/mdx/
+    ├── layout.tsx          ← navigation
+    ├── page.mdx            ← this page
+    ├── ssg/page.tsx
+    ├── ssr/page.tsx
+    ├── isr/page.tsx
+    ├── csr/page.tsx + mdx-client.tsx
+    ├── ppr/page.mdx
+    └── static-export/page.mdx
+```

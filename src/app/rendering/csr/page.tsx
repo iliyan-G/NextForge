@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import BrowserInfo from './browser-info';
 
 export const metadata: Metadata = {
-  title: 'CSR – Client-Side Rendering',
+  title: 'CSR - Client-Side Rendering',
 };
 
 export default function CsrPage() {

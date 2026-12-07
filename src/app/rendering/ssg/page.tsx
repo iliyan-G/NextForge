@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getArticles } from './data';
 
 export const metadata: Metadata = {
-  title: 'SSG – Static Site Generation',
+  title: 'SSG - Static Site Generation',
 };
 
 export default async function SsgPage() {

@@ -1,0 +1,59 @@
+export const metadata = {
+  title: 'MDX + PPR',
+};
+
+# MDX + PPR
+
+> Guide only. PPR needs `cacheComponents: true`, which changes the rules
+> for the whole project. See [PPR](/rendering/ppr) for the full migration.
+
+With PPR, a page has a **static shell** and **dynamic parts** in
+`<Suspense>`. MDX fits into both:
+
+- **MDX without request data goes into the static shell.** It is rendered
+  at build time and arrives immediately, like SSG.
+- **A component that reads the request goes inside `<Suspense>`.** It can
+  sit in the page around the MDX or inside the MDX itself.
+
+## Dynamic part in the page
+
+The MDX article is static, the comments below it are rendered on request:
+
+```tsx
+import { Suspense } from 'react';
+import Article from '@/content/article.mdx';
+import Comments from './comments'; // reads cookies()
+
+export default function Page() {
+  return (
+    <>
+      <Article />
+      <Suspense fallback={<p>Loading comments…</p>}>
+        <Comments />
+      </Suspense>
+    </>
+  );
+}
+```
+
+## Dynamic part inside the MDX
+
+Components in MDX can also be wrapped in `<Suspense>`:
+
+```mdx
+import { Suspense } from 'react';
+import { StockLevel } from '@/components/stock-level';
+
+# Product
+
+This text is part of the static shell.
+
+<Suspense fallback={<span>Checking stock…</span>}>
+  <StockLevel />
+</Suspense>
+```
+
+## In the build output
+
+With `cacheComponents: true`, such a page is marked with `◐`: the static
+shell includes the MDX, and `<StockLevel />` streams in on every request.
