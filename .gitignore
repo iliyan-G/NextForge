@@ -19,6 +19,7 @@
 
 # production
 /build
+/next-checklist
 
 # misc
 .DS_Store
